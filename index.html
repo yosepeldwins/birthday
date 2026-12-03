@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1ec">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Untukmu 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <audio id="bgm" loop preload="auto"></audio>
+  <button id="muteBtn" class="mute hidden" aria-label="Matikan atau nyalakan musik">🎵</button>
+
+  <!-- 1. Kunci -->
+  <section class="screen active" id="lock">
+    <div class="card center">
+      <div class="big-emoji">💌</div>
+      <h1 id="lockTitle"></h1>
+      <div id="countdownBox" class="hidden">
+        <p>Belum waktunya dibuka. Sabar ya, sebentar lagi...</p>
+        <div class="countdown" id="countdown"></div>
+      </div>
+      <form id="pwForm" class="hidden" autocomplete="off">
+        <p id="pwHint" class="muted"></p>
+        <input id="pwInput" type="tel" inputmode="numeric" placeholder="••••••••" aria-label="Password">
+        <button class="btn" type="submit">Buka 🔓</button>
+        <p id="pwError" class="error" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Game -->
+  <section class="screen" id="game">
+    <div class="progress" id="progress"></div>
+    <div class="card">
+      <p class="welcome hidden" id="welcome"></p>
+      <p class="qnum" id="qnum"></p>
+      <h2 id="question"></h2>
+      <div class="options" id="options"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div id="reveal" class="reveal hidden"></div>
+      <button class="btn hidden" id="nextBtn">Lanjut →</button>
+    </div>
+  </section>
+
+  <!-- 3. Album scrapbook -->
+  <section class="screen" id="album">
+    <div class="card wide">
+      <h2>Scrapbook kita 📖</h2>
+      <p class="muted">Semua kenangan yang kamu buka tadi.</p>
+      <div class="scrap" id="scrap"></div>
+      <button class="btn" id="toLetter">Ada satu lagi untukmu 💌</button>
+    </div>
+  </section>
+
+  <!-- 4. Surat -->
+  <section class="screen" id="letterScreen">
+    <div class="card paper">
+      <div class="letter" id="letter"></div>
+      <p class="muted tiny" id="skipHint">ketuk untuk melewati animasi</p>
+      <button class="btn hidden" id="toCake">Tiup lilin 🎂</button>
+    </div>
+  </section>
+
+  <!-- 5. Kue -->
+  <section class="screen" id="cakeScreen">
+    <div class="card center">
+      <h2 id="cakeTitle">Buat permintaan, lalu ketuk lilinnya</h2>
+      <button class="cake" id="cake" aria-label="Tiup lilin">
+        <span class="flame" id="flame"></span>
+        <span class="candle"></span>
+        <span class="layer l1"></span>
+        <span class="layer l2"></span>
+        <span class="plate"></span>
+      </button>
+      <p class="muted" id="cakeSub">ketuk lilinnya 🕯️</p>
+      <button class="btn hidden" id="toQuiz">Lanjut ke kejutan 🎁</button>
+    </div>
+  </section>
+
+  <!-- 6. Kuis hadiah -->
+  <section class="screen" id="quizScreen">
+    <div class="progress" id="qprogress"></div>
+    <div class="card">
+      <p class="muted" id="quizIntro"></p>
+      <h2 id="quizQ"></h2>
+      <div class="options" id="quizOptions"></div>
+    </div>
+  </section>
+
+  <!-- 7. Hasil -->
+  <section class="screen" id="result">
+    <div class="card center ticket">
+      <p class="muted">Hadiahmu adalah</p>
+      <div class="big-emoji" id="giftEmoji"></div>
+      <h2 id="giftTitle"></h2>
+      <p id="giftDesc"></p>
+      <a class="btn hidden" id="claimBtn" target="_blank" rel="noopener"></a>
+      <p class="muted tiny" id="claimNote">Screenshot layar ini dan kirim ke aku untuk klaim ya 📸</p>
+      <p class="sign" id="sign"></p>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
