@@ -3,109 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff1ec">
+  <meta name="theme-color" content="#f4efe4">
   <meta name="robots" content="noindex, nofollow">
-  <title>Untukmu 💌</title>
+  <title>Selamat Ulang Tahun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="floaters" id="floaters" aria-hidden="true"></div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
+  <canvas id="petals" class="petals" aria-hidden="true"></canvas>
   <audio id="bgm" loop preload="auto"></audio>
-  <button id="muteBtn" class="mute hidden" aria-label="Matikan atau nyalakan musik">🎵</button>
 
-  <!-- 1. Kunci -->
-  <section class="screen active" id="lock">
-    <div class="card center">
-      <div class="big-emoji">💌</div>
-      <h1 id="lockTitle"></h1>
-      <div id="countdownBox" class="hidden">
-        <p>Belum waktunya dibuka. Sabar ya, sebentar lagi...</p>
-        <div class="countdown" id="countdown"></div>
+  <header class="topbar">
+    <nav class="chapter-nav" id="chapterNav" aria-label="Tahapan halaman ulang tahun">
+      <span class="dot active" data-step="hero" aria-hidden="true"></span>
+      <span class="dot" data-step="letterScreen" aria-hidden="true"></span>
+      <span class="dot" data-step="cakeScreen" aria-hidden="true"></span>
+      <span class="dot" data-step="quizScreen" aria-hidden="true"></span>
+      <span class="dot" data-step="resultScreen" aria-hidden="true"></span>
+    </nav>
+    <button id="muteBtn" class="icon-btn hidden" type="button" aria-label="Matikan musik" aria-pressed="false">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="app">
+    <!-- 1. Sambutan Ulang Tahun -->
+    <section class="stage active" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-wrap">
+        <figure class="hero-art">
+          <img src="assets/art/birthday-floral.jpg" alt="Ilustrasi rangkaian bunga mawar dusty rose dan daun eucalyptus" width="1200" height="896">
+        </figure>
+        <div class="hero-copy">
+          <h1 id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSubtitle"></p>
+          <p class="hero-date hidden" id="heroDate"></p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="startBtn" type="button"></button>
+          </div>
+        </div>
       </div>
-      <form id="pwForm" class="hidden" autocomplete="off">
-        <p id="pwHint" class="muted"></p>
-        <input id="pwInput" type="tel" inputmode="numeric" placeholder="••••••••" aria-label="Password">
-        <button class="btn" type="submit">Buka 🔓</button>
-        <p id="pwError" class="error" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. Game -->
-  <section class="screen" id="game">
-    <div class="progress" id="progress"></div>
-    <div class="card">
-      <p class="welcome hidden" id="welcome"></p>
-      <p class="qnum" id="qnum"></p>
-      <h2 id="question"></h2>
-      <div class="options" id="options"></div>
-      <p class="feedback" id="feedback" aria-live="polite"></p>
-      <div id="reveal" class="reveal hidden"></div>
-      <button class="btn hidden" id="nextBtn">Lanjut →</button>
-    </div>
-  </section>
+    <!-- 2. Amplop & Surat Ucapan Ulang Tahun -->
+    <section class="stage" id="letterScreen" aria-labelledby="letterHeading">
+      <div class="letter-wrap">
+        <div class="envelope-stage" id="envelopeStage">
+          <div class="envelope" id="envelope">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <div class="envelope-body">
+              <p class="envelope-to" id="envelopeLabel"></p>
+              <button class="wax-seal" id="openSealBtn" type="button" aria-label="Buka segel surat ulang tahun">
+                <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 30c-5-4.5-10-8.6-10-14a5.8 5.8 0 0 1 10-4 5.8 5.8 0 0 1 10 4c0 5.4-5 9.5-10 14z"/>
+                  <path d="M20 12v18"/>
+                </svg>
+              </button>
+              <p class="seal-hint" id="envelopeButtonText"></p>
+            </div>
+          </div>
+        </div>
 
-  <!-- 3. Album scrapbook -->
-  <section class="screen" id="album">
-    <div class="card wide">
-      <h2>Scrapbook kita 📖</h2>
-      <p class="muted">Semua kenangan yang kamu buka tadi.</p>
-      <div class="scrap" id="scrap"></div>
-      <button class="btn" id="toLetter">Ada satu lagi untukmu 💌</button>
-    </div>
-  </section>
+        <article class="letter-sheet hidden" id="letterSheet">
+          <div class="letter-meta">
+            <h2 id="letterHeading" class="sr-only">Surat ulang tahun</h2>
+            <span class="letter-date hidden" id="letterDate"></span>
+          </div>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="letter-sign" id="letterSign"></p>
+          <div class="sheet-actions">
+            <button class="btn-primary" id="toCakeBtn" type="button">Tiup lilin</button>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  <!-- 4. Surat -->
-  <section class="screen" id="letterScreen">
-    <div class="card paper">
-      <div class="letter" id="letter"></div>
-      <p class="muted tiny" id="skipHint">ketuk untuk melewati animasi</p>
-      <button class="btn hidden" id="toCake">Tiup lilin 🎂</button>
-    </div>
-  </section>
+    <!-- 3. Momen Tiup Lilin -->
+    <section class="stage" id="cakeScreen" aria-labelledby="cakeTitle">
+      <div class="cake-wrap">
+        <h2 class="stage-title" id="cakeTitle"></h2>
+        <p class="stage-sub" id="cakePrompt"></p>
 
-  <!-- 5. Kue -->
-  <section class="screen" id="cakeScreen">
-    <div class="card center">
-      <h2 id="cakeTitle">Buat permintaan, lalu ketuk lilinnya</h2>
-      <button class="cake" id="cake" aria-label="Tiup lilin">
-        <span class="flame" id="flame"></span>
-        <span class="candle"></span>
-        <span class="layer l1"></span>
-        <span class="layer l2"></span>
-        <span class="plate"></span>
-      </button>
-      <p class="muted" id="cakeSub">ketuk lilinnya 🕯️</p>
-      <button class="btn hidden" id="toQuiz">Lanjut ke kejutan 🎁</button>
-    </div>
-  </section>
+        <div class="cake-stage" id="cakeStage">
+          <button class="cake-btn" id="cakeBtn" type="button" aria-label="Ketuk untuk meniup lilin ulang tahun">
+            <svg class="cake-svg" viewBox="0 0 260 250" width="240" height="230" fill="none" aria-hidden="true">
+              <!-- Cahaya lembut lilin -->
+              <circle class="candle-glow" cx="130" cy="64" r="56" fill="url(#candleGlowGrad)"/>
+              <defs>
+                <radialGradient id="candleGlowGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e8b873" stop-opacity="0.42"/>
+                  <stop offset="60%" stop-color="#e8b873" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#e8b873" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="130" y1="36" x2="130" y2="74" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff4cc"/>
+                  <stop offset="55%" stop-color="#e59e4c"/>
+                  <stop offset="100%" stop-color="#c9644d"/>
+                </linearGradient>
+              </defs>
 
-  <!-- 6. Kuis hadiah -->
-  <section class="screen" id="quizScreen">
-    <div class="progress" id="qprogress"></div>
-    <div class="card">
-      <p class="muted" id="quizIntro"></p>
-      <h2 id="quizQ"></h2>
-      <div class="options" id="quizOptions"></div>
-    </div>
-  </section>
+              <!-- Asap tipis saat padam -->
+              <g class="smoke-group">
+                <path class="smoke s1" d="M130 72 C126 58, 136 48, 128 32" stroke="#9e8b8f" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="smoke s2" d="M133 70 C140 56, 129 44, 137 26" stroke="#b3a1a4" stroke-width="1.3" stroke-linecap="round"/>
+              </g>
 
-  <!-- 7. Hasil -->
-  <section class="screen" id="result">
-    <div class="card center ticket">
-      <p class="muted">Hadiahmu adalah</p>
-      <div class="big-emoji" id="giftEmoji"></div>
-      <h2 id="giftTitle"></h2>
-      <p id="giftDesc"></p>
-      <a class="btn hidden" id="claimBtn" target="_blank" rel="noopener"></a>
-      <p class="muted tiny" id="claimNote">Screenshot layar ini dan kirim ke aku untuk klaim ya 📸</p>
-      <p class="sign" id="sign"></p>
-    </div>
-  </section>
+              <!-- Api lilin -->
+              <g class="flame-group">
+                <path d="M130 38 C139 51, 140 66, 130 73 C120 66, 121 51, 130 38 Z" fill="url(#flameOuter)"/>
+                <path d="M130 50 C134 57, 134 66, 130 70 C126 66, 126 57, 130 50 Z" fill="#fffaf0"/>
+              </g>
+
+              <!-- Sumbu & batang lilin -->
+              <line x1="130" y1="72" x2="130" y2="80" stroke="#4d343a" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="124" y="80" width="12" height="46" rx="4" fill="#fff9f0" stroke="#c89e74" stroke-width="1.5"/>
+              <path d="M124 94 L136 88 M124 106 L136 100 M124 118 L136 112" stroke="#d9a5ad" stroke-width="1.5"/>
+
+              <!-- Hiasan daun sage & beri kecil di puncak kue -->
+              <path d="M114 126 C104 118, 96 122, 92 128 C100 132, 108 131, 114 126 Z" fill="#8fa492" stroke="#627866" stroke-width="1.2"/>
+              <path d="M146 126 C156 118, 164 122, 168 128 C160 132, 152 131, 146 126 Z" fill="#8fa492" stroke="#627866" stroke-width="1.2"/>
+              <circle cx="116" cy="124" r="5" fill="#b46572" stroke="#8a4350" stroke-width="1.2"/>
+              <circle cx="144" cy="124" r="5" fill="#b46572" stroke="#8a4350" stroke-width="1.2"/>
+
+              <!-- Badan kue lapisan atas -->
+              <rect x="64" y="128" width="132" height="68" rx="14" fill="#f3dde0" stroke="#b98e96" stroke-width="1.5"/>
+              <!-- Krim leleh lembut -->
+              <path d="M64 142 C64 134, 70 128, 78 128 H182 C190 128, 196 134, 196 142 V149 C190 154, 182 154, 178 147 C173 157, 161 157, 156 148 C150 158, 138 158, 132 148 C126 158, 114 158, 108 148 C102 157, 90 157, 84 147 C79 154, 70 154, 64 149 Z" fill="#fffdf9" stroke="#d5c2b7" stroke-width="1.4"/>
+              <!-- Garis isi tengah kue -->
+              <line x1="65" y1="168" x2="195" y2="168" stroke="#d9b7be" stroke-width="1.4" stroke-dasharray="3 4"/>
+
+              <!-- Dudukan kue keramik -->
+              <path d="M40 198 H220 C216 206, 206 210, 194 210 H66 C54 210, 44 206, 40 198 Z" fill="#fffdf9" stroke="#cbb7a9" stroke-width="1.5"/>
+              <path d="M114 210 L108 232 H152 L146 210 Z" fill="#f3eae0" stroke="#cbb7a9" stroke-width="1.5"/>
+              <rect x="92" y="232" width="76" height="8" rx="4" fill="#fffdf9" stroke="#cbb7a9" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="cake-after-note hidden" id="cakeAfterNote" aria-live="polite"></p>
+        <div class="cake-actions hidden" id="cakeActions">
+          <button class="btn-primary" id="toQuizBtn" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Kuis Penentu Hadiah (6 Kategori) -->
+    <section class="stage" id="quizScreen" aria-labelledby="quizQuestion">
+      <div class="quiz-wrap">
+        <div class="quiz-header">
+          <div class="quiz-progress-row">
+            <span class="quiz-counter" id="quizCounter"></span>
+            <button class="btn-text hidden" id="quizBackBtn" type="button">Kembali</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+        </div>
+
+        <p class="quiz-intro" id="quizIntro"></p>
+        <h2 class="quiz-question" id="quizQuestion"></h2>
+        <div class="quiz-options" id="quizOptions" role="group" aria-label="Pilihan jawaban"></div>
+      </div>
+    </section>
+
+    <!-- 5. Kartu Hadiah Siap Screenshot -->
+    <section class="stage" id="resultScreen" aria-labelledby="giftTitle">
+      <div class="result-wrap">
+        <article class="voucher" id="voucherCard">
+          <div class="voucher-inner">
+            <div class="voucher-top">
+              <span class="voucher-tag">Kartu hadiah ulang tahun</span>
+              <span class="voucher-date hidden" id="voucherDate"></span>
+            </div>
+
+            <div class="gift-emblem" id="giftEmblem" aria-hidden="true"></div>
+            <h2 class="gift-title" id="giftTitle"></h2>
+            <p class="gift-desc" id="giftDesc"></p>
+
+            <div class="voucher-divider" aria-hidden="true"></div>
+
+            <dl class="voucher-meta">
+              <div>
+                <dt>Untuk</dt>
+                <dd id="voucherTo"></dd>
+              </div>
+              <div>
+                <dt>Dari</dt>
+                <dd id="voucherFrom"></dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <p class="claim-note" id="claimNote"></p>
+        <p class="retake-note hidden" id="retakeNote" aria-live="polite"></p>
+
+        <div class="result-actions">
+          <a class="btn-primary hidden" id="claimBtn" target="_blank" rel="noopener"></a>
+          <div class="secondary-links">
+            <button class="btn-text" id="rereadLetterBtn" type="button">Baca surat lagi</button>
+            <button class="btn-text" id="retakeQuizBtn" type="button">Ulangi kuis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

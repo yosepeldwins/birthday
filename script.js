@@ -1,330 +1,456 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const C = CONFIG;
-  const digits = (s) => String(s).replace(/\D/g, "");
-  const fill = (s) => s.replace(/\{name\}/g, C.name);
+  const fill = (text) => String(text || "").replace(/\{name\}/g, C.name);
+  const digits = (text) => String(text || "").replace(/\D/g, "");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- navigasi layar ---------- */
-  function show(id) {
-    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-    $(id).classList.add("active");
-    window.scrollTo(0, 0);
+  const STAGES = ["hero", "letterScreen", "cakeScreen", "quizScreen", "resultScreen"];
+
+  /* ---------- Ikon SVG kustom untuk 6 kategori hadiah ---------- */
+  const GIFT_ICONS = {
+    baju: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M29 12a3 3 0 1 1 6 0c0 2-3 2.5-3 4.5"/>
+        <path d="M18 22l14-5.5L46 22"/>
+        <path d="M22 23l3 10-7 21h28l-7-21 3-10"/>
+        <path d="M25 33h14"/>
+      </svg>`,
+    sepatu: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 38c0-6 2-12 4-15 3 4 7 6 12 6 3 0 5-2 6-5l7 7c5 3 11 4 11 10v3H12v-6z"/>
+        <path d="M12 44h40"/>
+        <path d="M31 29l4 2M35 33l4 2"/>
+      </svg>`,
+    heels: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22c3 7 9 14 19 16 7 1.4 15 1 21 5 1.5 1 1.5 3.5-1 3.5H31c-6 0-11-4-15-9v9h-4V22z"/>
+        <path d="M16 30c3-1 6-2 9-4"/>
+      </svg>`,
+    tas: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 24v-4a10 10 0 0 1 20 0v4"/>
+        <rect x="13" y="24" width="38" height="26" rx="5"/>
+        <path d="M13 33h38"/>
+        <circle cx="32" cy="33" r="2.2" fill="currentColor"/>
+      </svg>`,
+    makeup: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 26V14l8-4v16"/>
+        <rect x="20" y="26" width="12" height="10" rx="1.5"/>
+        <rect x="18" y="36" width="16" height="16" rx="2"/>
+        <circle cx="43" cy="39" r="9"/>
+        <circle cx="43" cy="39" r="5"/>
+      </svg>`,
+    parfum: `
+      <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="26" y="12" width="12" height="7" rx="2"/>
+        <path d="M29 19v5h6v-5"/>
+        <rect x="17" y="24" width="30" height="28" rx="6"/>
+        <rect x="24" y="32" width="16" height="12" rx="2"/>
+        <path d="M26 24c-3-1-5 1-6 3M38 24c3-1 5 1 6 3"/>
+      </svg>`
+  };
+
+  /* ---------- Navigasi tahapan & titik progres ---------- */
+  function showStage(id) {
+    const idx = STAGES.indexOf(id);
+    STAGES.forEach((stageId) => {
+      $(stageId).classList.toggle("active", stageId === id);
+    });
+    document.querySelectorAll("#chapterNav .dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === idx);
+      dot.classList.toggle("done", i < idx);
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  /* ---------- latar hati melayang ---------- */
-  (function floaters() {
-    const box = $("floaters");
-    const icons = ["💗", "🌸", "✨", "💕", "🤍"];
-    for (let i = 0; i < 14; i++) {
-      const el = document.createElement("i");
-      el.textContent = icons[i % icons.length];
-      el.style.left = Math.random() * 100 + "%";
-      el.style.fontSize = 14 + Math.random() * 18 + "px";
-      el.style.animationDuration = 9 + Math.random() * 10 + "s";
-      el.style.animationDelay = -Math.random() * 14 + "s";
-      box.appendChild(el);
-    }
-  })();
-
-  /* ---------- musik ---------- */
+  /* ---------- Musik opsional ---------- */
   const bgm = $("bgm");
   const muteBtn = $("muteBtn");
+  let musicAttempted = false;
+
   function startMusic() {
-    if (!C.music) return;
+    if (!C.music || musicAttempted) return;
+    musicAttempted = true;
     bgm.src = C.music;
     bgm.volume = 0;
     bgm.play().then(() => {
       muteBtn.classList.remove("hidden");
       const fade = setInterval(() => {
-        bgm.volume = Math.min(0.4, bgm.volume + 0.02);
-        if (bgm.volume >= 0.4) clearInterval(fade);
+        bgm.volume = Math.min(0.36, bgm.volume + 0.02);
+        if (bgm.volume >= 0.36) clearInterval(fade);
       }, 150);
     }).catch(() => {});
   }
+
   muteBtn.addEventListener("click", () => {
     bgm.muted = !bgm.muted;
-    muteBtn.classList.toggle("off", bgm.muted);
+    muteBtn.classList.toggle("muted", bgm.muted);
+    muteBtn.setAttribute("aria-pressed", String(bgm.muted));
+    muteBtn.setAttribute("aria-label", bgm.muted ? "Nyalakan musik" : "Matikan musik");
   });
-  bgm.addEventListener("error", () => muteBtn.classList.add("hidden"));
 
-  /* ---------- confetti ---------- */
-  const cv = $("confetti");
-  const ctx = cv.getContext("2d");
-  let pieces = [];
-  function resize() { cv.width = innerWidth; cv.height = innerHeight; }
-  addEventListener("resize", resize);
-  resize();
-  function confetti(count = 140) {
-    const colors = ["#e8798f", "#e9b872", "#f9cfd8", "#fff", "#c95a73", "#8fd3b6"];
+  bgm.addEventListener("error", () => {
+    muteBtn.classList.add("hidden");
+  });
+
+  /* ---------- Kelopak bunga perayaan (halus di kanvas) ---------- */
+  const canvas = $("petals");
+  const ctx = canvas.getContext("2d");
+  let petals = [];
+  let animRunning = false;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function releasePetals(count = 46) {
+    if (prefersReducedMotion) return;
+    const palette = ["#d49aa4", "#b46572", "#95a998", "#e8d8c8", "#c8a376"];
     for (let i = 0; i < count; i++) {
-      pieces.push({
-        x: innerWidth / 2, y: innerHeight * 0.55,
-        vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 15 - 4,
-        s: 6 + Math.random() * 6, r: Math.random() * 6,
-        vr: (Math.random() - 0.5) * 0.4,
-        c: colors[(Math.random() * colors.length) | 0]
+      petals.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: 1.4 + Math.random() * 2.1,
+        rx: 4 + Math.random() * 4.5,
+        ry: 2.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.05,
+        sway: Math.random() * Math.PI * 2,
+        color: palette[i % palette.length],
+        alpha: 0.72 + Math.random() * 0.22
       });
     }
-    if (pieces.length === count) loop();
+    if (!animRunning) {
+      animRunning = true;
+      requestAnimationFrame(drawPetals);
+    }
   }
-  function loop() {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    pieces.forEach((p) => {
-      p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+
+  function drawPetals() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach((p) => {
+      p.sway += 0.03;
+      p.x += p.vx + Math.sin(p.sway) * 0.55;
+      p.y += p.vy;
+      p.rot += p.vr;
       ctx.save();
+      ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);
-      ctx.rotate(p.r);
-      ctx.fillStyle = p.c;
-      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     });
-    pieces = pieces.filter((p) => p.y < cv.height + 20);
-    if (pieces.length) requestAnimationFrame(loop);
-    else ctx.clearRect(0, 0, cv.width, cv.height);
-  }
-
-  /* ---------- 1. kunci + hitung mundur ---------- */
-  $("lockTitle").textContent = C.lockTitle + ", " + C.name;
-  $("pwHint").textContent = C.passwordHint;
-
-  const unlockTime = C.unlockAt ? new Date(C.unlockAt).getTime() : 0;
-  function tick() {
-    const left = unlockTime - Date.now();
-    if (left > 0) {
-      $("countdownBox").classList.remove("hidden");
-      $("pwForm").classList.add("hidden");
-      const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24,
-            m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
-      $("countdown").innerHTML = [[d, "hari"], [h, "jam"], [m, "menit"], [s, "detik"]]
-        .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
-      setTimeout(tick, 1000);
+    petals = petals.filter((p) => p.y < canvas.height + 24);
+    if (petals.length > 0) {
+      requestAnimationFrame(drawPetals);
     } else {
-      $("countdownBox").classList.add("hidden");
-      $("pwForm").classList.remove("hidden");
+      animRunning = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
-  tick();
 
-  $("pwForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (digits($("pwInput").value) === digits(C.password)) {
-      startMusic();
-      startGame();
-    } else {
-      $("pwError").textContent = "Hmm, belum tepat. Coba ingat-ingat lagi 💭";
-      $("pwInput").value = "";
-    }
+  /* ---------- 1. Isi Layar Pembuka ---------- */
+  document.title = fill(C.heroTitle);
+  $("heroTitle").textContent = fill(C.heroTitle);
+  $("heroSubtitle").textContent = fill(C.heroSubtitle);
+  $("startBtn").textContent = C.heroButton || "Buka surat";
+
+  if (C.birthdayDate) {
+    $("heroDate").textContent = C.birthdayDate;
+    $("heroDate").classList.remove("hidden");
+    $("letterDate").textContent = C.birthdayDate;
+    $("letterDate").classList.remove("hidden");
+    $("voucherDate").textContent = C.birthdayDate;
+    $("voucherDate").classList.remove("hidden");
+  }
+
+  $("startBtn").addEventListener("click", () => {
+    startMusic();
+    showStage("letterScreen");
   });
 
-  /* ---------- helper media ---------- */
-  function placeholder(m) {
-    const d = document.createElement("div");
-    d.className = "media ph";
-    d.innerHTML = `<b>${m.type === "video" ? "🎬" : "📷"}</b>${m.src.split("/").pop()}<br>belum diisi`;
-    return d;
+  /* ---------- 2. Amplop & Surat ---------- */
+  $("envelopeLabel").textContent = fill(C.envelopeLabel);
+  $("envelopeButtonText").textContent = C.envelopeButton || "Buka segel surat";
+
+  const letterParagraphs = fill(C.letter)
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const letterBodyEl = $("letterBody");
+  letterBodyEl.innerHTML = "";
+  letterParagraphs.forEach((text) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    letterBodyEl.appendChild(p);
+  });
+  $("letterSign").textContent = C.from;
+
+  let letterOpened = false;
+  function openLetter() {
+    if (letterOpened) return;
+    letterOpened = true;
+    $("envelope").classList.add("opening");
+    setTimeout(() => {
+      $("envelopeStage").classList.add("hidden");
+      $("letterSheet").classList.remove("hidden");
+    }, prefersReducedMotion ? 0 : 420);
   }
-  function mediaEl(m) {
-    let el;
-    if (m.type === "video") {
-      el = document.createElement("video");
-      el.controls = true;
-      el.playsInline = true;
-      el.preload = "metadata";
-    } else {
-      el = document.createElement("img");
-      el.alt = m.caption || "";
-      el.loading = "lazy";
+
+  $("openSealBtn").addEventListener("click", openLetter);
+
+  $("toCakeBtn").addEventListener("click", () => {
+    syncCakeNextButton();
+    showStage("cakeScreen");
+  });
+
+  /* ---------- 3. Momen Tiup Lilin ---------- */
+  $("cakeTitle").textContent = fill(C.cakeTitle);
+  $("cakePrompt").textContent = fill(C.cakePrompt);
+
+  let candleBlown = false;
+  $("cakeBtn").addEventListener("click", () => {
+    if (candleBlown) return;
+    candleBlown = true;
+    $("cakeStage").classList.add("blown");
+    $("cakeBtn").setAttribute("aria-label", "Lilin sudah ditiup");
+    $("cakeTitle").textContent = fill(C.cakeAfterTitle);
+    $("cakePrompt").classList.add("hidden");
+    $("cakeAfterNote").textContent = fill(C.cakeAfterNote);
+    $("cakeAfterNote").classList.remove("hidden");
+    syncCakeNextButton();
+    $("cakeActions").classList.remove("hidden");
+    releasePetals(52);
+  });
+
+  $("toQuizBtn").addEventListener("click", () => {
+    if (lastGift) {
+      showGiftResult(lastGift, false);
+      return;
     }
-    el.className = "media";
-    el.src = m.src;
-    el.addEventListener("error", () => el.replaceWith(placeholder(m)));
-    return el;
-  }
-  function polaroid(m) {
-    const p = document.createElement("div");
-    p.className = "polaroid";
-    p.appendChild(mediaEl(m));
-    const cap = document.createElement("p");
-    cap.className = "cap";
-    cap.textContent = m.caption;
-    p.appendChild(cap);
-    return p;
+    quizMode = "initial";
+    startQuiz();
+  });
+
+  /* ---------- 4. Kuis Penentu Hadiah (6 Kategori) ---------- */
+  const Q = C.giftQuiz;
+  const QUIZ_STORAGE_KEY = "web_ulang_tahun_quiz_v1";
+  const MAX_RETAKES = Number.isInteger(Q.maxRetakes) && Q.maxRetakes >= 0 ? Q.maxRetakes : 3;
+
+  function loadQuizState() {
+    try {
+      const raw = window.localStorage.getItem(QUIZ_STORAGE_KEY);
+      if (!raw) return { retakesUsed: 0, lastGift: null };
+      const parsed = JSON.parse(raw);
+      const count = Number.isInteger(parsed.retakesUsed) && parsed.retakesUsed >= 0
+        ? Math.min(parsed.retakesUsed, MAX_RETAKES)
+        : 0;
+      const gift = typeof parsed.lastGift === "string" && Q.results[parsed.lastGift]
+        ? parsed.lastGift
+        : null;
+      return { retakesUsed: count, lastGift: gift };
+    } catch {
+      return { retakesUsed: 0, lastGift: null };
+    }
   }
 
-  /* ---------- 2. game ---------- */
-  let qi = 0;
-  const M = C.memories;
+  function saveQuizState() {
+    try {
+      window.localStorage.setItem(
+        QUIZ_STORAGE_KEY,
+        JSON.stringify({ retakesUsed, lastGift })
+      );
+    } catch {
+      // Abaikan jika browser membatasi akses penyimpanan lokal.
+    }
+  }
 
-  function startGame() {
-    $("welcome").textContent = C.welcomeText;
-    $("welcome").classList.remove("hidden");
-    $("progress").innerHTML = M.map(() => "<span>💗</span>").join("");
-    qi = 0;
-    show("game");
+  const savedState = loadQuizState();
+  let retakesUsed = savedState.retakesUsed;
+  let lastGift = savedState.lastGift;
+  let quizMode = "initial";
+  let currentQ = 0;
+  let answers = [];
+  let advancing = false;
+
+  function syncCakeNextButton() {
+    $("toQuizBtn").textContent = lastGift
+      ? "Lihat kartu hadiah"
+      : (C.cakeNextButton || "Mulai jawab");
+  }
+  syncCakeNextButton();
+
+  function startQuiz() {
+    currentQ = 0;
+    answers = new Array(Q.questions.length).fill(null);
+    advancing = false;
+    $("quizIntro").textContent = fill(Q.intro);
+    showStage("quizScreen");
     renderQuestion();
   }
 
   function renderQuestion() {
-    const m = M[qi];
-    if (qi > 0) $("welcome").classList.add("hidden");
-    $("qnum").textContent = `Tebakan ${qi + 1} dari ${M.length}`;
-    $("question").textContent = m.question;
-    $("feedback").textContent = "";
-    $("reveal").classList.add("hidden");
-    $("reveal").innerHTML = "";
-    $("nextBtn").classList.add("hidden");
-    const box = $("options");
-    box.innerHTML = "";
-    m.options.forEach((text, i) => {
-      const b = document.createElement("button");
-      b.className = "opt";
-      b.textContent = text;
-      b.addEventListener("click", () => answer(b, i));
-      box.appendChild(b);
+    const total = Q.questions.length;
+    const item = Q.questions[currentQ];
+
+    $("quizCounter").textContent = `Pertanyaan ${currentQ + 1} dari ${total}`;
+    $("quizProgressFill").style.width = `${((currentQ + 1) / total) * 100}%`;
+    $("quizBackBtn").classList.toggle("hidden", currentQ === 0);
+    $("quizIntro").classList.toggle("hidden", currentQ > 0);
+    $("quizQuestion").textContent = item.q;
+
+    const container = $("quizOptions");
+    container.innerHTML = "";
+
+    item.options.forEach((opt, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      if (answers[currentQ] === index) {
+        btn.classList.add("selected");
+      }
+      btn.textContent = opt.text;
+      btn.addEventListener("click", () => selectOption(index, btn));
+      container.appendChild(btn);
     });
   }
 
-  function answer(btn, i) {
-    const m = M[qi];
-    if (i !== m.correct) {
-      btn.classList.add("wrong");
-      $("feedback").textContent = (m.wrong || "Belum tepat, coba lagi 😆") + (m.hint ? "  Petunjuk: " + m.hint : "");
-      return;
-    }
-    btn.classList.add("right");
-    document.querySelectorAll("#options .opt").forEach((o) => (o.disabled = true));
-    $("feedback").textContent = "Benar! 🎉";
-    $("progress").children[qi].classList.add("done");
-    const r = $("reveal");
-    r.innerHTML = "";
-    r.classList.add("pop");
-    r.appendChild(polaroid(m));
-    if (m.story) {
-      const s = document.createElement("p");
-      s.className = "story";
-      s.textContent = m.story;
-      r.appendChild(s);
-    }
-    r.classList.remove("hidden");
-    confetti(60);
-    $("nextBtn").textContent = qi === M.length - 1 ? "Lihat scrapbook-nya 📖" : "Lanjut →";
-    $("nextBtn").classList.remove("hidden");
-    // Scroll instan (bukan smooth): scroll yang masih berjalan bisa "menelan" ketukan pertama di HP.
-    $("nextBtn").scrollIntoView({ block: "center" });
+  function selectOption(index, clickedBtn) {
+    if (advancing) return;
+    advancing = true;
+    answers[currentQ] = index;
+
+    document.querySelectorAll("#quizOptions .quiz-opt").forEach((b) => {
+      b.classList.toggle("selected", b === clickedBtn);
+    });
+
+    setTimeout(() => {
+      advancing = false;
+      if (currentQ < Q.questions.length - 1) {
+        currentQ += 1;
+        renderQuestion();
+      } else {
+        const winKey = calculateWinner();
+        if (quizMode === "retake") {
+          retakesUsed = Math.min(MAX_RETAKES, retakesUsed + 1);
+        }
+        lastGift = winKey;
+        saveQuizState();
+        showGiftResult(winKey, true);
+      }
+    }, prefersReducedMotion ? 0 : 220);
   }
 
-  $("nextBtn").addEventListener("click", () => {
-    if (qi < M.length - 1) { qi++; renderQuestion(); window.scrollTo(0, 0); }
-    else showAlbum();
+  $("quizBackBtn").addEventListener("click", () => {
+    if (advancing || currentQ === 0) return;
+    currentQ -= 1;
+    renderQuestion();
   });
 
-  /* ---------- 3. album ---------- */
-  function showAlbum() {
-    const box = $("scrap");
-    box.innerHTML = "";
-    M.forEach((m) => box.appendChild(polaroid(m)));
-    show("album");
-  }
-  $("toLetter").addEventListener("click", showLetter);
+  function calculateWinner() {
+    const categories = Object.keys(Q.results);
+    const scores = {};
+    categories.forEach((cat) => {
+      scores[cat] = 0;
+    });
 
-  /* ---------- 4. surat ---------- */
-  let typing = null;
-  function showLetter() {
-    show("letterScreen");
-    const text = fill(C.letter);
-    const el = $("letter");
-    let i = 0;
-    el.textContent = "";
-    const cursor = document.createElement("span");
-    cursor.className = "cursor";
-    function finish() {
-      clearTimeout(typing);
-      el.textContent = text;
-      $("skipHint").classList.add("hidden");
-      $("toCake").classList.remove("hidden");
-    }
-    function step() {
-      if (i >= text.length) return finish();
-      i++;
-      el.textContent = text.slice(0, i);
-      el.appendChild(cursor);
-      const ch = text[i - 1];
-      typing = setTimeout(step, ch === "\n" ? 350 : /[.,!?]/.test(ch) ? 180 : 32);
-    }
-    $("letterScreen").querySelector(".card").onclick = (e) => {
-      if (e.target.closest("button")) return;
-      finish();
-    };
-    step();
-  }
-  $("toCake").addEventListener("click", () => show("cakeScreen"));
-
-  /* ---------- 5. kue ---------- */
-  $("cake").addEventListener("click", () => {
-    const f = $("flame");
-    if (f.classList.contains("out")) return;
-    f.classList.add("out");
-    $("cakeTitle").textContent = "Selamat ulang tahun, " + C.name + "! 🎉";
-    $("cakeSub").textContent = "Semoga permintaanmu terkabul 🤍";
-    $("toQuiz").classList.remove("hidden");
-    confetti(200);
-  });
-  $("toQuiz").addEventListener("click", startQuiz);
-
-  /* ---------- 6. kuis hadiah ---------- */
-  const Q = C.giftQuiz;
-  let qz = 0;
-  const score = {};
-
-  function startQuiz() {
-    qz = 0;
-    Object.keys(Q.results).forEach((k) => (score[k] = 0));
-    $("quizIntro").textContent = Q.intro;
-    $("qprogress").innerHTML = Q.questions.map(() => "<span>💗</span>").join("");
-    show("quizScreen");
-    renderQuiz();
-  }
-  function renderQuiz() {
-    const q = Q.questions[qz];
-    $("quizQ").textContent = q.q;
-    if (qz > 0) $("quizIntro").textContent = `Pertanyaan ${qz + 1} dari ${Q.questions.length}`;
-    for (let i = 0; i < qz; i++) $("qprogress").children[i].classList.add("done");
-    const box = $("quizOptions");
-    box.innerHTML = "";
-    q.options.forEach((o) => {
-      const b = document.createElement("button");
-      b.className = "opt";
-      b.textContent = o.text;
-      b.addEventListener("click", () => {
-        score[o.cat] = (score[o.cat] || 0) + 1;
-        if (++qz < Q.questions.length) renderQuiz();
-        else showResult();
+    answers.forEach((optIdx, qIdx) => {
+      if (optIdx === null || optIdx === undefined) return;
+      const opt = Q.questions[qIdx].options[optIdx];
+      if (!opt || !opt.weights) return;
+      Object.entries(opt.weights).forEach(([cat, pts]) => {
+        if (scores[cat] !== undefined) {
+          scores[cat] += pts;
+        }
       });
-      box.appendChild(b);
     });
+
+    const highest = Math.max(...categories.map((cat) => scores[cat]));
+    const tied = categories.filter((cat) => scores[cat] === highest);
+
+    if (tied.length === 1) return tied[0];
+
+    // Penentu seri: utamakan kategori dari jawaban Pertanyaan 1 (kebutuhan paling terasa saat ini).
+    const firstOpt = Q.questions[0] && Q.questions[0].options[answers[0]];
+    if (firstOpt && firstOpt.weights) {
+      const preferred = tied.find((cat) => firstOpt.weights[cat] > 0);
+      if (preferred) return preferred;
+    }
+
+    return tied[0];
   }
 
-  /* ---------- 7. hasil ---------- */
-  function showResult() {
-    // Pemenang = kategori dengan poin tertinggi; kalau seri, dipilih acak di antara yang seri.
-    const keys = Object.keys(Q.results);
-    const top = Math.max(...keys.map((k) => score[k]));
-    const tied = keys.filter((k) => score[k] === top);
-    const win = tied[Math.floor(Math.random() * tied.length)];
-    const g = Q.results[win];
-    $("giftEmoji").textContent = g.emoji;
-    $("giftTitle").textContent = g.title;
-    $("giftDesc").textContent = g.desc;
-    $("sign").textContent = "— " + C.from + " 🤍";
-    const claim = $("claimBtn");
-    if (Q.whatsapp) {
-      const msg = `Aku sudah buka kejutannya! Hadiahku: ${g.title} ${g.emoji}`;
-      claim.href = `https://wa.me/${digits(Q.whatsapp)}?text=${encodeURIComponent(msg)}`;
-      claim.textContent = Q.claimText;
-      claim.classList.remove("hidden");
-      $("claimNote").classList.add("hidden");
+  /* ---------- 5. Kartu Hadiah ---------- */
+  function showGiftResult(winKey, shouldCelebrate = true) {
+    const resolvedKey = winKey && Q.results[winKey]
+      ? winKey
+      : (lastGift && Q.results[lastGift] ? lastGift : calculateWinner());
+    const gift = Q.results[resolvedKey];
+
+    $("giftEmblem").innerHTML = GIFT_ICONS[resolvedKey] || GIFT_ICONS.baju;
+    $("giftTitle").textContent = gift.title;
+    $("giftDesc").textContent = fill(gift.desc);
+    $("voucherTo").textContent = C.name;
+    $("voucherFrom").textContent = C.from;
+
+    const remaining = Math.max(0, MAX_RETAKES - retakesUsed);
+    const claimNoteEl = $("claimNote");
+    const retakeNoteEl = $("retakeNote");
+    const retakeBtn = $("retakeQuizBtn");
+
+    if (remaining > 0) {
+      claimNoteEl.textContent = Q.claimNote || "Screenshot kartu hadiah ini lalu kirim ke aku untuk klaim ya.";
+      claimNoteEl.classList.remove("hidden");
+      retakeNoteEl.textContent = fill(Q.retakeInfoText || "").replace(/\{sisa\}/g, String(remaining));
+      retakeNoteEl.classList.toggle("hidden", !retakeNoteEl.textContent);
+      retakeNoteEl.classList.remove("is-locked");
+      retakeBtn.classList.remove("hidden");
+      retakeBtn.disabled = false;
+    } else {
+      claimNoteEl.classList.add("hidden");
+      retakeNoteEl.textContent = fill(Q.retakeExhaustedText || "");
+      retakeNoteEl.classList.toggle("hidden", !retakeNoteEl.textContent);
+      retakeNoteEl.classList.add("is-locked");
+      retakeBtn.classList.add("hidden");
+      retakeBtn.disabled = true;
     }
-    show("result");
-    confetti(220);
+
+    const claimBtn = $("claimBtn");
+    if (Q.whatsapp && digits(Q.whatsapp)) {
+      const msg = `Aku sudah selesai buka halaman ulang tahunnya. Hadiah pilihanku: ${gift.title}`;
+      claimBtn.href = `https://wa.me/${digits(Q.whatsapp)}?text=${encodeURIComponent(msg)}`;
+      claimBtn.textContent = Q.claimText || "Kirim hasil ke WhatsApp";
+      claimBtn.classList.remove("hidden");
+    } else {
+      claimBtn.classList.add("hidden");
+    }
+
+    showStage("resultScreen");
+    if (shouldCelebrate) {
+      releasePetals(42);
+    }
   }
+
+  $("rereadLetterBtn").addEventListener("click", () => {
+    letterOpened = true;
+    $("envelopeStage").classList.add("hidden");
+    $("letterSheet").classList.remove("hidden");
+    showStage("letterScreen");
+  });
+
+  $("retakeQuizBtn").addEventListener("click", () => {
+    if (retakesUsed >= MAX_RETAKES) return;
+    quizMode = "retake";
+    startQuiz();
+  });
 })();

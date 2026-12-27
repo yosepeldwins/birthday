@@ -1,198 +1,162 @@
 /* ============================================================
-   FILE INI SATU-SATUNYA YANG PERLU KAMU EDIT.
-   Ganti teks, foto, pertanyaan, dan hadiah sesuai ceritamu.
-   Simpan file, lalu refresh browser untuk melihat hasilnya.
+   FILE KONFIGURASI UTAMA
+   Edit teks, nama, surat, pertanyaan kuis, dan detail hadiah
+   di file ini saja. Simpan lalu refresh browser untuk melihat
+   perubahannya.
    ============================================================ */
 
 const CONFIG = {
-  // ---- Dasar ----
-  name: "Sayang",                // nama panggilan dia (muncul di banyak tempat)
-  from: "Aku",                   // tanda tangan di akhir surat, mis. "Yosep"
-  password: "14022024",          // tanggal jadian, format DDMMYYYY (hanya angka dihitung)
-  passwordHint: "Petunjuk: tanggal jadian kita 💕 (contoh: 14022024)",
+  // ---- Identitas ----
+  name: "Sayang",              // Nama panggilan pasanganmu
+  from: "Aku",                 // Tanda tangan di akhir surat & kartu hadiah
+  birthdayDate: "",            // Opsional, mis. "12 Desember 2026" (kosongkan jika tidak perlu)
 
-  // Kunci waktu. Sebelum waktu ini, halaman hanya menampilkan hitung mundur.
-  // Isi dengan tanggal ulang tahunnya jam 00:00, format "TAHUN-BULAN-TANGGALTJAM:MENIT:DETIK"
-  // Contoh: "2026-11-05T00:00:00". Kosongkan ("") kalau tidak mau memakai fitur ini.
-  unlockAt: "",
-
-  // File musik (taruh di folder assets). Kosongkan jika belum ada.
+  // File musik latar (taruh di folder assets/). Kosongkan ("") jika tidak memakai musik.
   music: "assets/music.mp3",
 
-  // ---- Teks sambutan ----
-  lockTitle: "Ada sesuatu untukmu",
-  welcomeText: "Selamat ulang tahun! Sebelum hadiahnya terbuka, kamu harus melewati beberapa tebak-tebakan tentang kita dulu ya 😝",
+  // ---- 1. Layar Pembuka Ulang Tahun ----
+  heroTitle: "Selamat ulang tahun, {name}",
+  heroSubtitle:
+    "Hari ini khusus buat kamu. Aku sudah siapkan surat kecil untuk membuka ulang tahunmu.",
+  heroButton: "Buka surat",
 
-  // ---- Mini game tebak-tebakan + scrapbook ----
-  // Tiap item = 1 halaman scrapbook. Foto baru "tertempel" setelah pertanyaannya terjawab benar.
-  // TIPS: buat pertanyaan yang membahas isi fotonya (tempat, kegiatan, atau momen di foto itu),
-  //       supaya foto yang muncul terasa nyambung dengan pertanyaannya.
-  //   type     : "photo" atau "video"
-  //   src      : lokasi file, mis. "assets/photos/1.jpg" (kalau belum ada, tampil kotak placeholder)
-  //   question : pertanyaan tebak-tebakan
-  //   options  : daftar pilihan jawaban (2 sampai 4 pilihan)
-  //   correct  : nomor jawaban benar, dihitung mulai dari 0 (0 = pilihan pertama)
-  //   hint     : (opsional) petunjuk yang muncul setelah dia salah menjawab
-  //   wrong    : (opsional) balasan lucu kalau salah
-  //   caption  : tulisan tangan di bawah foto setelah terbuka
-  //   story    : cerita kecil yang muncul setelah menjawab benar
-  memories: [
-    {
-      type: "photo",
-      src: "assets/dummy/1.svg",
-      question: "Di foto kencan pertama kita ini, kita lagi makan apa?",
-      options: ["Bakso", "Nasi goreng", "Pizza", "Es krim doang"],
-      correct: 0,
-      hint: "Kuahnya hangat 🍜",
-      wrong: "Hmm, kayaknya kamu lupa nih. Coba lagi 😆",
-      caption: "Kencan pertama 🍜",
-      story: "Hari itu aku pura-pura santai, padahal jantungku lari maraton."
-    },
-    {
-      type: "photo",
-      src: "assets/dummy/2.svg",
-      question: "Pertama kali kita nonton bioskop bareng, film genre apa yang kita pilih?",
-      options: ["Horor", "Komedi", "Romantis", "Aksi"],
-      correct: 1,
-      hint: "Kita ketawa terus sepanjang film 😂",
-      wrong: "Bukan itu. Masa lupa sih 🍿",
-      caption: "Nonton bareng 🎬",
-      story: "Popcornnya habis duluan sebelum filmnya mulai. Kamu yang paling banyak makan."
-    },
-    {
-      type: "photo",
-      src: "assets/dummy/3.svg",
-      question: "Waktu kita lihat matahari terbenam bareng, siapa yang paling heboh minta difoto?",
-      options: ["Kamu", "Aku", "Dua-duanya"],
-      correct: 0,
-      wrong: "Jujur aja, jangan bohong 😝",
-      caption: "Sunset berdua 🌅",
-      story: "Fotonya puluhan, tapi yang kepakai cuma satu. Ini dia."
-    },
-    {
-      type: "photo",
-      src: "assets/dummy/4.svg",
-      question: "Di foto hari jadian kita ini, sudah hampir berapa lama kita bersama?",
-      options: ["Hampir 1 tahun", "Hampir 2 tahun", "Hampir 3 tahun", "Lupa, kapan ya?"],
-      correct: 1,
-      wrong: "Awas ya, jangan sampai lupa 😤",
-      caption: "Hari jadian kita 💕",
-      story: "Rasanya masih seperti baru kemarin, tapi aku senang sudah sejauh ini sama kamu."
-    },
-    {
-      type: "photo",
-      src: "assets/dummy/5.svg",
-      question: "Di selfie random kita ini, ekspresi siapa yang paling aneh?",
-      options: ["Kamu", "Aku", "Dua-duanya", "Filternya yang error"],
-      correct: 2,
-      wrong: "Lihat lagi mukanya, dua-duanya aneh 🤪",
-      caption: "Selfie paling random 🤪",
-      story: "Foto jelek yang justru jadi favoritku. Kamu tetap yang paling lucu."
-    }
-  ],
+  // ---- 2. Surat Ucapan ----
+  envelopeLabel: "Untuk {name}",
+  envelopeButton: "Ketuk segel untuk membuka",
+  // Pisahkan paragraf dengan satu baris kosong. {name} otomatis diganti dengan nama panggilan.
+  letter: `Untuk {name},
 
-  // ---- Surat ----
-  // Pisahkan paragraf dengan baris kosong. {name} akan diganti dengan nama panggilannya.
-  letter:
-`Untuk {name},
+Selamat ulang tahun ya. Semoga kamu selalu sehat, hatimu tenang, dan apa pun yang lagi kamu kejar pelan-pelan kesampaian.
 
-Selamat ulang tahun, ya. Terima kasih sudah mau repot menjawab semua tebakan tadi, dan terima kasih sudah ada di hidupku.
+Terima kasih ya sudah jadi orang yang selalu bikin aku merasa tenang setiap di dekatmu. Hal-hal biasa pun rasanya jadi beda kalau dijalanin bareng kamu.
 
-Kamu bikin hari-hari biasa jadi lucu. Kamu sabar sama aku yang sering salah tingkah. Aku tidak janji bisa jadi sempurna, tapi aku janji terus berusaha jadi orang yang pantas kamu banggakan.
+Aku nggak mau janji yang muluk-muluk. Yang pasti, aku mau tetap ada di sebelahmu, ikut nemenin dan ngerayain setiap momenmu ke depan, dari yang sederhana sampai yang besar.
 
-Semoga tahun ini kamu sehat, bahagia, dan semua yang kamu inginkan pelan-pelan datang. Aku mau ada di sebelahmu waktu itu terjadi.
+Sekarang tiup lilinnya dulu, terus buat satu permintaan ya.`,
 
-Sekarang tiup lilinnya dan buat satu permintaan ya.`,
+  // ---- 3. Momen Tiup Lilin ----
+  cakeTitle: "Buat satu permintaan dulu",
+  cakePrompt: "Pejamkan mata sebentar, lalu ketuk api lilinnya.",
+  cakeAfterTitle: "Semoga permintaanmu terkabul ya.",
+  cakeAfterNote:
+    "Masih ada satu bagian lagi. Jawab 6 pertanyaan singkat ini dulu ya.",
+  cakeNextButton: "Mulai jawab",
 
-  // ---- Kuis penentu hadiah ----
-  // Tiap jawaban menambah 1 poin ke satu "cat" (kategori hadiah). Kategori dengan poin terbanyak menang.
-  // Kalau seri, hadiahnya dipilih acak di antara kategori yang seri.
-  // Pastikan setiap "cat" di pertanyaan ada namanya di results.
+  // ---- 4. Kuis Penentu Hadiah (6 Kategori) ----
+  // Kategori yang tersedia: "baju", "sepatu", "heels", "tas", "makeup", "parfum".
+  // Setiap jawaban memberi bobot angka pada satu atau lebih kategori.
+  // Kategori dengan total skor tertinggi menjadi hasil hadiah.
+  // Jika ada skor seri, pilihan pada Pertanyaan 1 dipakai sebagai penentu utama.
   giftQuiz: {
-    intro: "Satu kuis terakhir ya, jawab sesuai kata hatimu 💕",
+    title: "Enam pertanyaan singkat",
+    intro:
+      "Pilih saja yang paling dekat sama kamu sekarang, nggak ada jawaban benar atau salah.",
     questions: [
       {
-        q: "Sebelum keluar rumah, hal pertama yang kamu cek?",
+        q: "Kalau hari ini kamu lagi pengen beli satu barang baru, mana yang paling kepikiran?",
         options: [
-          { text: "Outfit-nya sudah pas belum", cat: "baju" },
-          { text: "Sepatunya cocok nggak", cat: "sepatu" },
-          { text: "Wajah dan lipstik sudah rapi", cat: "makeup" },
-          { text: "Semprot parfum dulu", cat: "parfum" },
-          { text: "Isi tas sudah lengkap", cat: "tas" }
+          { text: "Baju atau dress baru", weights: { baju: 2 } },
+          { text: "Sepatu santai yang empuk", weights: { sepatu: 2 } },
+          { text: "Flat shoes atau high heels", weights: { heels: 2 } },
+          { text: "Sling bag atau hand bag", weights: { tas: 2 } },
+          { text: "Makeup baru atau restock", weights: { makeup: 2 } },
+          { text: "Parfum dengan wangi baru", weights: { parfum: 2 } }
         ]
       },
       {
-        q: "Kalau jalan ke mal, kamu paling lama berhenti di mana?",
+        q: "Barang baru biasanya paling seru kalau dipakai pas momen apa?",
         options: [
-          { text: "Toko baju", cat: "baju" },
-          { text: "Toko sepatu", cat: "sepatu" },
-          { text: "Counter kosmetik", cat: "makeup" },
-          { text: "Counter parfum", cat: "parfum" },
-          { text: "Toko tas", cat: "tas" }
+          { text: "Dinner atau kencan spesial", weights: { baju: 2, heels: 1 } },
+          { text: "Jalan santai atau liburan", weights: { sepatu: 2, tas: 1 } },
+          { text: "Kondangan atau acara rapi", weights: { heels: 2, baju: 1 } },
+          { text: "Aktivitas harian dari pagi sampai sore", weights: { tas: 2, sepatu: 1 } },
+          { text: "Sesi siap-siap sebelum ketemu orang", weights: { makeup: 2, parfum: 1 } },
+          { text: "Hangout malam atau nongkrong di kafe", weights: { parfum: 2, makeup: 1 } }
         ]
       },
       {
-        q: "Kamu ingin orang ingat kamu dari...",
+        q: "Pas lagi jalan di mal, bagian mana yang paling sering bikin kamu mampir?",
         options: [
-          { text: "Gaya pakaianmu", cat: "baju" },
-          { text: "Langkahmu yang percaya diri", cat: "sepatu" },
-          { text: "Wajahmu yang selalu cerah", cat: "makeup" },
-          { text: "Wangi yang tertinggal", cat: "parfum" },
-          { text: "Penampilanmu yang selalu rapi", cat: "tas" }
+          { text: "Toko baju dan dress", weights: { baju: 2 } },
+          { text: "Rak sneakers dan sepatu kasual", weights: { sepatu: 2 } },
+          { text: "Display flat shoes dan heels", weights: { heels: 2 } },
+          { text: "Etalase sling bag dan hand bag", weights: { tas: 2 } },
+          { text: "Counter lip product dan makeup", weights: { makeup: 2 } },
+          { text: "Counter parfum buat cium-cium wangi", weights: { parfum: 2 } }
         ]
       },
       {
-        q: "Diskon besar-besaran, kamu paling sulit menolak...",
+        q: "Kalau lagi buru-buru tapi tetap mau kelihatan rapi, andalanmu yang mana?",
         options: [
-          { text: "Dress atau atasan lucu", cat: "baju" },
-          { text: "Sneakers atau flatshoes", cat: "sepatu" },
-          { text: "Lipstik dan skincare", cat: "makeup" },
-          { text: "Parfum edisi terbatas", cat: "parfum" },
-          { text: "Tas yang imut", cat: "tas" }
+          { text: "Langsung pakai dress atau atasan andalan", weights: { baju: 2 } },
+          { text: "Pakai sepatu santai yang masuk ke semua outfit", weights: { sepatu: 2 } },
+          { text: "Pakai flat shoes atau heels biar langsung manis", weights: { heels: 2 } },
+          { text: "Bawa tas andalan biar kelihatan niat", weights: { tas: 2 } },
+          { text: "Touch up bibir dan pipi biar wajah segar", weights: { makeup: 2 } },
+          { text: "Semprot parfum andalan sebelum keluar pintu", weights: { parfum: 2 } }
         ]
       },
       {
-        q: "Pilih satu emoji yang paling kamu banget:",
+        q: "Di keranjang belanja atau wishlist kamu belakangan ini, yang paling sering kamu simpan apa?",
         options: [
-          { text: "👗", cat: "baju" },
-          { text: "👟", cat: "sepatu" },
-          { text: "💄", cat: "makeup" },
-          { text: "🌸", cat: "parfum" },
-          { text: "👜", cat: "tas" }
+          { text: "Model baju atau dress incaran", weights: { baju: 2 } },
+          { text: "Sepatu baru buat ganti yang lama", weights: { sepatu: 2 } },
+          { text: "Flat shoes empuk atau heels cantik", weights: { heels: 2 } },
+          { text: "Sling bag simpel atau hand bag baru", weights: { tas: 2 } },
+          { text: "Shade makeup baru yang lagi ramai", weights: { makeup: 2 } },
+          { text: "Parfum yang wanginya lembut dan tahan lama", weights: { parfum: 2 } }
+        ]
+      },
+      {
+        q: "Menurutmu, bagian mana yang paling cepat bikin mood kamu naik pas lagi keluar?",
+        options: [
+          { text: "Pakai baju yang potongannya pas banget di badan", weights: { baju: 2 } },
+          { text: "Kaki tetap nyaman walau jalan jauh seharian", weights: { sepatu: 2 } },
+          { text: "Pakai alas kaki yang bikin tampilan makin manis", weights: { heels: 2 } },
+          { text: "Bawa tas yang rapi dan muat semua barang penting", weights: { tas: 2 } },
+          { text: "Riasan wajah kelihatan fresh dan natural", weights: { makeup: 2 } },
+          { text: "Wangi badan lembut setiap kali gerak", weights: { parfum: 2 } }
         ]
       }
     ],
-    // Ganti deskripsi di bawah sesuai yang mau kamu berikan (merek, nominal, atau cara memilihnya).
+
+    // Detail kartu hadiah untuk masing-masing dari 6 kategori.
     results: {
       baju: {
-        emoji: "👗",
-        title: "Baju Impian",
-        desc: "Satu baju pilihanmu sendiri. Nanti kita belanja bareng dan kamu yang tentukan modelnya."
+        title: "Baju / Dress Baru",
+        desc: "Satu baju atau dress pilihanmu sendiri. Nanti kita cari bareng sampai ketemu model dan warna yang paling cocok di kamu."
       },
       sepatu: {
-        emoji: "👟",
-        title: "Sepatu / Flatshoes Baru",
-        desc: "Sepasang sepatu atau flatshoes yang kamu suka. Kamu yang pilih modelnya, aku yang bayar."
+        title: "Sepatu Baru",
+        desc: "Sepasang sepatu baru yang nyaman buat nemenin langkahmu sehari-hari dan jalan santai kita berikutnya."
       },
-      makeup: {
-        emoji: "💄",
-        title: "Paket Makeup",
-        desc: "Satu set makeup favoritmu. Pilih sendiri produk dan mereknya ya."
-      },
-      parfum: {
-        emoji: "🌸",
-        title: "Parfum Spesial",
-        desc: "Satu parfum dengan wangi pilihanmu. Biar wanginya selalu mengingatkanmu padaku."
+      heels: {
+        title: "Flat Shoes / High Heels",
+        desc: "Sepasang flat shoes empuk atau high heels incaranmu. Kamu yang pilih modelnya, aku yang beresin."
       },
       tas: {
-        emoji: "👜",
-        title: "Tas Cantik",
-        desc: "Satu tas yang kamu taksir. Kita cari bareng sampai ketemu yang paling cocok."
+        title: "Sling Bag / Hand Bag",
+        desc: "Satu sling bag atau hand bag baru yang pas sama gayamu. Bebas pilih bentuk dan warna yang paling kamu suka."
+      },
+      makeup: {
+        title: "Makeup Incaranmu",
+        desc: "Produk atau set makeup yang sudah lama kamu incar. Kamu tentukan sendiri merek dan shade-nya ya."
+      },
+      parfum: {
+        title: "Parfum Baru",
+        desc: "Satu botol parfum dengan wangi pilihanmu sendiri, biar tiap dipakai langsung keingat ulang tahunmu kali ini."
       }
     },
-    claimText: "Klaim hadiahku 🎁",
-    // Nomor WhatsApp-mu, format internasional tanpa +, mis. "6281234567890".
-    // Kosongkan kalau mau dia cukup screenshot hasilnya.
+
+    claimNote: "Screenshot kartu ini lalu kirim ke aku ya, nanti kita langsung cari bareng.",
+    maxRetakes: 3,
+    retakeInfoText:
+      "Aku tahu kamu suka bingung milih, jadi aku kasih jatah ulang 3 kali aja ya (sisa {sisa}x).",
+    retakeExhaustedText:
+      "Sudah 3 kali ulang, fix ini jodoh hadiahmu. Tinggal screenshot lalu kirim ke aku ya.",
+    claimText: "Kirim hasil ke WhatsApp",
+    // Isi nomor WhatsApp format internasional tanpa tanda +, mis. "6281234567890".
+    // Biarkan kosong ("") jika cukup lewat screenshot saja.
     whatsapp: ""
   }
 };
