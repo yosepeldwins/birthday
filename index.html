@@ -18,6 +18,7 @@
   <header class="topbar">
     <nav class="chapter-nav" id="chapterNav" aria-label="Tahapan halaman ulang tahun">
       <span class="dot active" data-step="hero" aria-hidden="true"></span>
+      <span class="dot" data-step="quoteScreen" aria-hidden="true"></span>
       <span class="dot" data-step="letterScreen" aria-hidden="true"></span>
       <span class="dot" data-step="cakeScreen" aria-hidden="true"></span>
       <span class="dot" data-step="quizScreen" aria-hidden="true"></span>
@@ -55,7 +56,20 @@
       </div>
     </section>
 
-    <!-- 2. Amplop & Surat Ucapan Ulang Tahun -->
+    <!-- 2. Prolog / Kalimat Sastra -->
+    <section class="stage" id="quoteScreen" aria-labelledby="quoteHeading">
+      <div class="quote-wrap">
+        <h2 id="quoteHeading" class="sr-only">Catatan pembuka ulang tahun</h2>
+        <div class="quote-ornament" aria-hidden="true"></div>
+        <blockquote class="quote-text" id="quoteText"></blockquote>
+        <div class="quote-ornament" aria-hidden="true"></div>
+        <div class="quote-actions">
+          <button class="btn-primary" id="toLetterBtn" type="button">Buka surat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Amplop & Surat Ucapan Ulang Tahun -->
     <section class="stage" id="letterScreen" aria-labelledby="letterHeading">
       <div class="letter-wrap">
         <div class="envelope-stage" id="envelopeStage">
@@ -79,7 +93,6 @@
             <h2 id="letterHeading" class="sr-only">Surat ulang tahun</h2>
             <span class="letter-date hidden" id="letterDate"></span>
           </div>
-          <blockquote class="letter-quote hidden" id="letterQuote"></blockquote>
           <div class="letter-body" id="letterBody"></div>
           <p class="letter-sign" id="letterSign"></p>
           <div class="sheet-actions">

@@ -8,7 +8,7 @@
 const CONFIG = {
   // ---- Identitas ----
   name: "Sayang",              // Nama panggilan pasanganmu
-  from: "Aku",                 // Tanda tangan di akhir surat & kartu hadiah
+  from: "Eldwin",              // Tanda tangan di akhir surat & kartu hadiah
   birthdayDate: "",            // Opsional, mis. "12 Desember 2026" (kosongkan jika tidak perlu)
 
   // File musik latar (taruh di folder assets/). Kosongkan ("") jika tidak memakai musik.
@@ -18,14 +18,17 @@ const CONFIG = {
   heroTitle: "Selamat ulang tahun, {name}",
   heroSubtitle:
     "Hari ini khusus buat kamu. Aku sudah siapkan surat kecil untuk membuka ulang tahunmu.",
-  heroButton: "Buka surat",
+  heroButton: "Mulai",
 
-  // ---- 2. Surat Ucapan ----
+  // ---- 2. Prolog / Kalimat Sastra ----
+  // Kosongkan ("") jika ingin langsung menuju amplop surat.
+  quoteText:
+    "Berbahagialah atas satu lagi episode kehidupan yang berhasil kau lewati. Sebab usia adalah kronik perjalanan, waktu adalah penulisnya, dan dirimu adalah tokoh yang terus berjuang menyelesaikan setiap babaknya. Semoga takdir berkenan menorehkan lebih banyak kisah baik pada halaman-halaman yang belum terbaca.",
+  quoteButton: "Buka surat",
+
+  // ---- 3. Surat Ucapan ----
   envelopeLabel: "Untuk {name}",
   envelopeButton: "Ketuk segel untuk membuka",
-  // Kutipan pembuka (epigraph) di bagian atas lembar surat. Kosongkan ("") jika tidak dipakai.
-  letterQuote:
-    "Berbahagialah atas satu lagi episode kehidupan yang berhasil kau lewati. Sebab usia adalah kronik perjalanan, waktu adalah penulisnya, dan dirimu adalah tokoh yang terus berjuang menyelesaikan setiap babaknya. Semoga takdir berkenan menorehkan lebih banyak kisah baik pada halaman-halaman yang belum terbaca.",
   // Pisahkan paragraf dengan satu baris kosong. {name} otomatis diganti dengan nama panggilan.
   letter: `Untuk {name},
 
@@ -37,7 +40,7 @@ Aku nggak mau janji yang muluk-muluk. Yang pasti, aku mau tetap ada di sebelahmu
 
 Sekarang tiup lilinnya dulu, terus buat satu permintaan ya.`,
 
-  // ---- 3. Momen Tiup Lilin ----
+  // ---- 4. Momen Tiup Lilin ----
   cakeTitle: "Buat satu permintaan dulu",
   cakePrompt: "Pejamkan mata sebentar, lalu ketuk api lilinnya.",
   cakeAfterTitle: "Semoga permintaanmu terkabul ya.",
@@ -45,7 +48,7 @@ Sekarang tiup lilinnya dulu, terus buat satu permintaan ya.`,
     "Masih ada satu bagian lagi. Jawab 6 pertanyaan singkat ini dulu ya.",
   cakeNextButton: "Mulai jawab",
 
-  // ---- 4. Kuis Penentu Hadiah (6 Kategori) ----
+  // ---- 5. Kuis Penentu Hadiah (6 Kategori) ----
   // Kategori yang tersedia: "baju", "sepatu", "heels", "tas", "makeup", "parfum".
   // Setiap jawaban memberi bobot angka pada satu atau lebih kategori.
   // Kategori dengan total skor tertinggi menjadi hasil hadiah.

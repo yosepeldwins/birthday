@@ -5,7 +5,7 @@
   const digits = (text) => String(text || "").replace(/\D/g, "");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const STAGES = ["hero", "letterScreen", "cakeScreen", "quizScreen", "resultScreen"];
+  const STAGES = ["hero", "quoteScreen", "letterScreen", "cakeScreen", "quizScreen", "resultScreen"];
 
   /* ---------- Ikon SVG kustom untuk 6 kategori hadiah ---------- */
   const GIFT_ICONS = {
@@ -173,24 +173,28 @@
     $("voucherDate").classList.remove("hidden");
   }
 
+  const quoteTextValue = fill(C.quoteText).trim();
+  const hasQuoteStage = Boolean(quoteTextValue);
+  if (hasQuoteStage) {
+    $("quoteText").textContent = quoteTextValue;
+    $("toLetterBtn").textContent = C.quoteButton || "Buka surat";
+  } else {
+    const quoteDot = document.querySelector('#chapterNav .dot[data-step="quoteScreen"]');
+    if (quoteDot) quoteDot.classList.add("hidden");
+  }
+
   $("startBtn").addEventListener("click", () => {
     startMusic();
+    showStage(hasQuoteStage ? "quoteScreen" : "letterScreen");
+  });
+
+  $("toLetterBtn").addEventListener("click", () => {
     showStage("letterScreen");
   });
 
-  /* ---------- 2. Amplop & Surat ---------- */
+  /* ---------- 3. Amplop & Surat ---------- */
   $("envelopeLabel").textContent = fill(C.envelopeLabel);
   $("envelopeButtonText").textContent = C.envelopeButton || "Buka segel surat";
-
-  const letterQuoteText = fill(C.letterQuote).trim();
-  const letterQuoteEl = $("letterQuote");
-  if (letterQuoteText) {
-    letterQuoteEl.textContent = letterQuoteText;
-    letterQuoteEl.classList.remove("hidden");
-  } else {
-    letterQuoteEl.textContent = "";
-    letterQuoteEl.classList.add("hidden");
-  }
 
   const letterParagraphs = fill(C.letter)
     .split(/\n\s*\n/)

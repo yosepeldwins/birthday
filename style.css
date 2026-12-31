@@ -320,7 +320,40 @@ a {
   margin-top: 24px;
 }
 
-/* ---------- 2. Amplop & Surat ---------- */
+/* ---------- 2. Prolog / Kalimat Sastra ---------- */
+.quote-wrap {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.quote-ornament {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.quote-text {
+  margin: 28px 0;
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.22rem, 3.4vw, 1.55rem);
+  line-height: 1.78;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.quote-actions {
+  margin-top: 34px;
+}
+
+/* ---------- 3. Amplop & Surat ---------- */
 .letter-wrap {
   width: 100%;
   max-width: 600px;
@@ -449,18 +482,6 @@ a {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-.letter-quote {
-  margin: 0 0 26px;
-  padding: 0 0 24px;
-  border-bottom: 1px solid var(--border);
-  max-width: 56ch;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.08rem;
-  line-height: 1.78;
   color: var(--ink-soft);
 }
 
@@ -943,10 +964,15 @@ a {
     padding: 28px 22px;
   }
 
-  .letter-quote {
-    margin-bottom: 22px;
-    padding-bottom: 20px;
-    font-size: 1.02rem;
+  .quote-text {
+    margin: 22px 0;
+    font-size: 1.15rem;
+    line-height: 1.74;
+  }
+
+  .quote-actions {
+    width: 100%;
+    margin-top: 28px;
   }
 
   .voucher-inner {
