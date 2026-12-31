@@ -452,6 +452,18 @@ a {
   color: var(--ink-soft);
 }
 
+.letter-quote {
+  margin: 0 0 26px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--border);
+  max-width: 56ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
 .letter-body {
   max-width: 56ch;
   color: var(--ink);
@@ -929,6 +941,12 @@ a {
 
   .letter-sheet {
     padding: 28px 22px;
+  }
+
+  .letter-quote {
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+    font-size: 1.02rem;
   }
 
   .voucher-inner {

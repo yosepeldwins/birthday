@@ -182,6 +182,16 @@
   $("envelopeLabel").textContent = fill(C.envelopeLabel);
   $("envelopeButtonText").textContent = C.envelopeButton || "Buka segel surat";
 
+  const letterQuoteText = fill(C.letterQuote).trim();
+  const letterQuoteEl = $("letterQuote");
+  if (letterQuoteText) {
+    letterQuoteEl.textContent = letterQuoteText;
+    letterQuoteEl.classList.remove("hidden");
+  } else {
+    letterQuoteEl.textContent = "";
+    letterQuoteEl.classList.add("hidden");
+  }
+
   const letterParagraphs = fill(C.letter)
     .split(/\n\s*\n/)
     .map((p) => p.trim())

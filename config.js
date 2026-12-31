@@ -23,6 +23,9 @@ const CONFIG = {
   // ---- 2. Surat Ucapan ----
   envelopeLabel: "Untuk {name}",
   envelopeButton: "Ketuk segel untuk membuka",
+  // Kutipan pembuka (epigraph) di bagian atas lembar surat. Kosongkan ("") jika tidak dipakai.
+  letterQuote:
+    "Berbahagialah atas satu lagi episode kehidupan yang berhasil kau lewati. Sebab usia adalah kronik perjalanan, waktu adalah penulisnya, dan dirimu adalah tokoh yang terus berjuang menyelesaikan setiap babaknya. Semoga takdir berkenan menorehkan lebih banyak kisah baik pada halaman-halaman yang belum terbaca.",
   // Pisahkan paragraf dengan satu baris kosong. {name} otomatis diganti dengan nama panggilan.
   letter: `Untuk {name},
 
